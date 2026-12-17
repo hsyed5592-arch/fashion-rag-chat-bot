@@ -1,0 +1,6 @@
+streamlit
+openai
+lancedb
+sentence-transformers
+PyMuPDF
+llama-index-core

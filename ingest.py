@@ -102,11 +102,10 @@ def ingest_pdfs() -> tuple[int, int]:
     ]
 
     DB_DIR.mkdir(parents=True, exist_ok=True)
-    lancedb.connect(str(DB_DIR)).create_table(
-        TABLE_NAME,
-        data=records,
-        mode="overwrite",
-    )
+    db = lancedb.connect(str(DB_DIR))
+    if TABLE_NAME in db.table_names():
+        db.drop_table(TABLE_NAME, ignore_missing=True)
+    db.create_table(TABLE_NAME, data=records)
     return len(pdf_paths), len(chunks)
 
 
